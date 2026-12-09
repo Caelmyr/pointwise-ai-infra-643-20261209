@@ -48,7 +48,11 @@ class Traffic:
             if previous[0] != fingerprint:
                 raise InputError('token-reuse')
             return previous[1] | {'replayed': True}
-        model = 'production' if request.name in self.stopped else 'shadow'
+        # Real shadow service exists only for slices with an operating guard
+        # that has not yet reached its registered stop condition.  Unguarded
+        # slices and already stopped slices use production from this request
+        # (an already-cached replay above keeps its original model).
+        model = 'shadow' if request.name in self.guards and request.name not in self.stopped else 'production'
         score, prediction = self.models[model].evaluate(request.features)
         reply = {'status': 'routed', 'slice': request.name, 'token': request.token, 'model': model, 'score': score, 'prediction': prediction, 'replayed': False}
         self.replies[request.token] = (fingerprint, reply)

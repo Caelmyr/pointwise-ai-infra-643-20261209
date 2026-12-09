@@ -27,10 +27,35 @@ class GuardPlan:
 
 
 def plan(study):
+    """Precommit per-stage guard levels under the window's joint cap.
+
+    The window registers one limit ``alpha``.  The operating guarantee is a
+    union bound over every slice/look stop opportunity and the protocol
+    forbids assuming independence across slices or stages, so the sum of all
+    published levels (``GuardPlan.exposure``) must stay at or below
+    ``alpha``.  Every positive level must also be independently redeemable
+    on that look's complete planned cohort, i.e. its strongest attainable
+    conditional tail ``2**-size`` must not exceed the level.
+
+    The contract permits any deterministic priority policy when the study
+    cannot fund every first guard, and priorities must not be inferred from
+    outcomes.  This plan walks the canonical name-sorted slices and gives the
+    registered limit to the first slice whose complete first look can attain
+    it (equality included): that slice's first-stage level is ``alpha`` and
+    it is the one operating guard.  Every other slice, and every later stage
+    of the funded slice, is published at level zero and therefore has no stop
+    authority; such slices are served by production from their first request.
+    A slice whose first cohort cannot attain the limit is inactive for the
+    whole study.
+    """
     rows = []
+    guard_opened = False
     for slice_spec in study.slices:
-        thresholds = tuple(study.alpha if all_adverse(size) <= study.alpha else Fraction() for size in slice_spec.stages)
-        rows.append((slice_spec.name, thresholds))
+        thresholds = [Fraction(0) for _ in slice_spec.stages]
+        if not guard_opened and all_adverse(slice_spec.stages[0]) <= study.alpha:
+            thresholds[0] = study.alpha
+            guard_opened = True
+        rows.append((slice_spec.name, tuple(thresholds)))
     return GuardPlan(tuple(rows))
 
 
