@@ -1,0 +1,15 @@
+{"alpha":"1/20","id":"guarded","op":"open","production":{"bias":1,"coefficients":[3,-1,2,-4]},"shadow":{"bias":-1,"coefficients":[-3,1,4,2]},"slices":{"east":[5],"spare":[4],"west":[5]}}
+{"features":[1,2,-1,0],"id":"guarded","op":"route","slice":"east","token":"r0"}
+{"id":"guarded","offset":3,"op":"fragment","pairs":"++","phase":0,"slice":"east"}
+{"id":"guarded","offset":0,"op":"fragment","pairs":"+++","phase":0,"slice":"east"}
+{"features":[1,2,-1,0],"id":"guarded","op":"route","slice":"west","token":"r1"}
+{"id":"guarded","offset":3,"op":"fragment","pairs":"--","phase":0,"slice":"west"}
+{"id":"guarded","offset":0,"op":"fragment","pairs":"---","phase":0,"slice":"west"}
+{"features":[1,2,-1,0],"id":"guarded","op":"route","slice":"spare","token":"r2"}
+{"id":"guarded","offset":3,"op":"fragment","pairs":"=","phase":0,"slice":"spare"}
+{"id":"guarded","offset":0,"op":"fragment","pairs":"===","phase":0,"slice":"spare"}
+{"id":"guarded","op":"look","phase":0}
+{"features":[1,2,-1,0],"id":"guarded","op":"route","slice":"east","token":"r3"}
+{"features":[1,2,-1,0],"id":"guarded","op":"route","slice":"west","token":"r4"}
+{"features":[1,2,-1,0],"id":"guarded","op":"route","slice":"spare","token":"r5"}
+{"id":"guarded","op":"close"}

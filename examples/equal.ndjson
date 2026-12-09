@@ -1,0 +1,11 @@
+{"alpha":"1/16","id":"equal","op":"open","production":{"bias":1,"coefficients":[3,-1,2,-4]},"shadow":{"bias":-1,"coefficients":[-3,1,4,2]},"slices":{"east":[5],"west":[5]}}
+{"features":[1,2,-1,0],"id":"equal","op":"route","slice":"east","token":"r0"}
+{"id":"equal","offset":3,"op":"fragment","pairs":"++","phase":0,"slice":"east"}
+{"id":"equal","offset":0,"op":"fragment","pairs":"+++","phase":0,"slice":"east"}
+{"features":[1,2,-1,0],"id":"equal","op":"route","slice":"west","token":"r1"}
+{"id":"equal","offset":3,"op":"fragment","pairs":"++","phase":0,"slice":"west"}
+{"id":"equal","offset":0,"op":"fragment","pairs":"+++","phase":0,"slice":"west"}
+{"id":"equal","op":"look","phase":0}
+{"features":[1,2,-1,0],"id":"equal","op":"route","slice":"east","token":"r2"}
+{"features":[1,2,-1,0],"id":"equal","op":"route","slice":"west","token":"r3"}
+{"id":"equal","op":"close"}
